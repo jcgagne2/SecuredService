@@ -52,4 +52,8 @@ public class Product {
         return category;
     }
 
+    public boolean isMadeInChina() {
+        return category.isMadeInChina();
+    }
+
 }

@@ -1,16 +1,13 @@
 package ch.bdt.spike.spring.cloud.sercuredservice.config;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.access.expression.method.MethodSecurityExpressionOperations;
+import org.springframework.context.annotation.Profile;
+import org.springframework.security.access.hierarchicalroles.NullRoleHierarchy;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
-import org.springframework.security.authentication.AuthenticationEventPublisher;
 import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -18,10 +15,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.stereotype.Component;
 
 @Configuration
 @Slf4j
@@ -29,32 +24,23 @@ import org.springframework.stereotype.Component;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    //private final JwtAuthFilter jwtAuthFilter;
-    //
-    //public SecurityConfig(JwtAuthFilter jwtAuthFilter) {
-    //    this.jwtAuthFilter = jwtAuthFilter;
-    //}
 
     @Bean
+    @Profile("default")
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        log.info("Configuring security filter chain, profile default");
         http.csrf(csrf -> csrf.disable())
-            //.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(authorize -> authorize.requestMatchers("/api/auth/**").permitAll()
-                                                         .requestMatchers("/actuator/**").permitAll()
-                                                         .requestMatchers("/h2-console").permitAll()
+            .authorizeHttpRequests(authorize -> authorize.requestMatchers("/actuator/**").permitAll()
                                                          .anyRequest().authenticated())
             .httpBasic(Customizer.withDefaults())
-            .formLogin(Customizer.withDefaults());
+        //.formLogin(Customizer.withDefaults())
+        ;
 
-        // Pour la h2 console
-        http.headers(c -> c.frameOptions(o -> o.disable()));
-
-        //http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 
     @Bean
-    @ConditionalOnMissingBean(UserDetailsService.class)
+    @Profile("default")
     InMemoryUserDetailsManager inMemoryUserDetailsManager() {
         return new InMemoryUserDetailsManager(createUser("admin", "ADMIN", "SYSTEM"),
                                               createUser("tutu", "USER"),
@@ -62,7 +48,6 @@ public class SecurityConfig {
     }
 
     @Bean
-    @ConditionalOnMissingBean(AuthenticationEventPublisher.class)
     DefaultAuthenticationEventPublisher defaultAuthenticationEventPublisher(ApplicationEventPublisher delegate) {
         return new DefaultAuthenticationEventPublisher(delegate);
     }
@@ -73,6 +58,7 @@ public class SecurityConfig {
                                 .role("ADMIN").implies("USER")
                                 .role("USER").implies("GUEST")
                                 .build();
+        //return new NullRoleHierarchy();
     }
 
     private static UserDetails createUser(String username, String... roles) {
@@ -80,6 +66,7 @@ public class SecurityConfig {
                    .username(username)
                    .password("x")
                    .roles(roles)
+
                    .build();
     }
 

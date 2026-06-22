@@ -6,6 +6,7 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PostAuthorize;
 import org.springframework.security.access.prepost.PostFilter;
 import org.springframework.security.authorization.method.AuthorizationAdvisor;
 import org.springframework.security.authorization.method.AuthorizeReturnObject;
@@ -24,14 +25,23 @@ public class ProductController {
     @Resource
     private ProductDAO productDAO;
 
+    @GetMapping("/get/{id}")
+    @PostAuthorize("hasPermission(returnObject, 'read')")
+    @AuthorizeReturnObject
+    public Product getProduct(@PathVariable Long id) {
+        return productDAO.findById(id).orElse(null);
+    }
+
     @GetMapping("/allFiltered")
     @PostFilter("@madeInChinaForAdminOnly.decide(#root)")
+    @AuthorizeReturnObject
     public List<Product> getAllProducts() {
         return productDAO.findAll();
     }
 
     @GetMapping("/allFromAcl")
-    @PostFilter("hasPermission(filterObject, read)")
+    @PostFilter("hasPermission(filterObject, 'read')")
+    @AuthorizeReturnObject
     public List<Product> getAllProductsSecured() {
         return productDAO.findAll();
     }
@@ -41,44 +51,4 @@ public class ProductController {
         return productDAO.count();
     }
 
-    @GetMapping("/get/{id}")
-    @AuthorizeReturnObject
-    public Product getProduct(@PathVariable Long id) {
-        return productDAO.findById(id).orElse(null);
-    }
-
-
-    @GetMapping
-    public ResponseEntity<?> getData(HttpServletRequest request) {
-        // Récupération du userId injecté par le filtre JWT
-        String userId = (String) request.getUserPrincipal().getName();
-        //log.info("User ID: {}", userId);
-
-        // Récupération des droits depuis l'attribut ajouté par JwtAuthFilter
-        @SuppressWarnings("unchecked")
-        List<String> rights = (List<String>) request.getAttribute("userRights");
-        //log.info("Rights: {}", rights);
-
-        if (rights == null) {
-            return ResponseEntity.status(403).body(Map.of("error", "Aucun droit disponible"));
-        }
-
-        // Exemple de logique métier selon les droits
-        Map<String, Object> response;
-        if (rights.contains("WRITE")) {
-            response = Map.of(
-                    "user", userId,
-                    "data", List.of("élément A", "élément B", "élément C"),
-                    "info", "Données complètes visibles pour un utilisateur avec droit WRITE"
-            );
-        } else {
-            response = Map.of(
-                    "user", userId,
-                    "data", List.of("élément A"),
-                    "info", "Données restreintes visibles pour un utilisateur READ-only"
-            );
-        }
-
-        return ResponseEntity.ok(response);
-    }
 }

@@ -1,0 +1,60 @@
+###
+GET http://localhost:8080/api/roles/adminOnly
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/roles/userOnly
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+
+###
+GET http://localhost:8080/api/roles/guestOnly
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+# --------------------------------
+
+###
+GET http://localhost:8080/api/roles/adminOnly
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+
+###
+GET http://localhost:8080/api/roles/userOnly
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+###
+GET http://localhost:8080/api/roles/guestOnly
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+
+# --------------------------------
+
+GET http://localhost:8080/api/roles/adminOnly
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+###
+
+GET http://localhost:8080/api/roles/userOnly
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+
+###
+GET http://localhost:8080/api/roles/guestOnly
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+
+

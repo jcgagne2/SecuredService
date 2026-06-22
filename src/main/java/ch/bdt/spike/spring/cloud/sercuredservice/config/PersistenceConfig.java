@@ -19,10 +19,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
 @Configuration
 @EnableJpaRepositories(basePackages = "ch.bdt.spike.spring.cloud.sercuredservice.core.dao")
 @EnableTransactionManagement
@@ -44,18 +40,27 @@ public class PersistenceConfig {
             populator.execute(jdbcTemplate.getDataSource());
 
             // On insère 10 Product avec name et price random
-            //log.info("Inserting 10 products");
-            //for (int i = 0; i < 10; i++) {
-            //    Product product = new Product();
-            //    product.setName("Product " + i);
-            //    product.setDescription("Description " + i);
-            //    product.setPrice(Math.round(Math.random() * 100 * 100) / 100.0);
-            //    product.setCategory(Category.values()[i % Category.values().length]);
-            //    repository.save(product);
-            //
-            //    aclCreationService.createAclFor(product);
-            //}
-            //log.info("10 products inserted");
+            log.info("Inserting 10 products");
+            for (int i = 0; i < 10; i++) {
+                Product product = new Product();
+                product.setName("Product " + i);
+                product.setDescription("Description " + i);
+                product.setPrice(Math.round(Math.random() * 100 * 100) / 100.0);
+                product.setCategory(Category.values()[i % Category.values().length]);
+                repository.save(product);
+
+                String vGrantedSid = null;
+                if (i < 4) {
+                    vGrantedSid = "ROLE_ADMIN";
+                } else if (i < 8) {
+                    vGrantedSid = "ROLE_USER";
+                } else  {
+                    vGrantedSid = "ROLE_GUEST";
+                }
+
+                aclCreationService.createAclFor(product, vGrantedSid);
+            }
+            log.info("10 products inserted");
 
 
             // On insère la structure suivante :
@@ -151,18 +156,6 @@ public class PersistenceConfig {
             File subdir3ChildFile1 = new File("subdir3_child_file.txt", subdir3Child);
             subdir3ChildFile1 = fileDAO.save(subdir3ChildFile1);
             aclCreationService.createAclFor(subdir3ChildFile1);
-
-            //// On regroupe tous les directory dans une liste
-            //List<Directory> directories = List.of(rootDirectory, subdir1, subdir2, subdir3, subdir1Child, subdir2Child, subdir3Child);
-            //// On ajoute 100 File en choisissant un directory random
-            //Random vRandom = new Random();
-            //for (int i = 0; i < 100; i++) {
-            //    Directory directory = directories.get(vRandom.nextInt(directories.size()));
-            //    File file = new File("file" + i + ".txt", directory);
-            //    file = fileDAO.save(file);
-            //    aclCreationService.createAclFor(file);
-            //}
-            //log.info("100 files inserted");
 
         };
     }

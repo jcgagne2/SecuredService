@@ -1,0 +1,99 @@
+GET http://localhost:8080/api/dir/all
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/dir/allFromAcl
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/dir/get/1
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/dir/getpost/1
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/dir/getpost/7
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/dir/getpre/1
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+# ---------------------------------
+
+GET http://localhost:8080/api/dir/all
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+GET http://localhost:8080/api/dir/allFromAcl
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+GET http://localhost:8080/api/dir/get/5
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+GET http://localhost:8080/api/dir/getpost/5
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+GET http://localhost:8080/api/dir/getpre/5
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+# ---------------------------------
+
+GET http://localhost:8080/api/dir/all
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+###
+
+GET http://localhost:8080/api/dir/allFromAcl
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+###
+
+GET http://localhost:8080/api/dir/get/51
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+###
+
+GET http://localhost:8080/api/dir/getpost/51
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+###
+
+GET http://localhost:8080/api/dir/getpre/51
+# gaga:x
+Authorization: Basic Z2FnYTp4
+
+###

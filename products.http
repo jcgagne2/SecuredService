@@ -1,0 +1,56 @@
+GET http://localhost:8080/api/product/get/1
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/product/allFiltered
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+<> 2025-11-16T152813.200.json
+###
+
+GET http://localhost:8080/api/product/allFromAcl
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+
+GET http://localhost:8080/api/product/count
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
+###
+GET http://localhost:8080/api/product/get/1
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+GET http://localhost:8080/api/product/get/5
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+###
+
+GET http://localhost:8080/api/product/count
+# tutu:x
+Authorization: Basic dHV0dTp4
+###
+
+GET http://localhost:8080/api/product/allFiltered
+# tutu:x
+Authorization: Basic dHV0dTp4
+
+<> 2025-11-16T152822.200.json
+###
+
+GET http://localhost:8080/api/product/allFromAcl
+# tutu:x
+Authorization: Basic dHV0dTp4
+###
+
+GET http://localhost:8080/api/product/allFromAcl
+# gaga:x
+Authorization: Basic Z2FnYTp4
+###

@@ -31,7 +31,8 @@ public class AclCreationService {
     }
 
     @Transactional
-    public void createAclFor(final Product aProduct) {
+    public void createAclFor(final Product aProduct, String aGrantedRole) {
+        Sid vGrantedSid = new GrantedAuthoritySid(aGrantedRole);
         systemSecurityContext.runAsSystem(() -> {
             Serializable vIdentifier = aProduct.getId();
             ObjectIdentity oi = new ObjectIdentityImpl(Product.class, vIdentifier);
@@ -43,11 +44,9 @@ public class AclCreationService {
 
             // Exemple : ajouter une permission
             int vId = Integer.parseInt(vIdentifier.toString());
-            // Une permission read si id est un nombre pair
-            if (vId % 2 == 0) {
-                acl.insertAce(acl.getEntries().size(), BasePermission.READ, systemSid, true);
-                aclService.updateAcl(acl);
-            }
+            // Une permission read
+            acl.insertAce(acl.getEntries().size(), BasePermission.READ, vGrantedSid, true);
+            aclService.updateAcl(acl);
         });
     }
 

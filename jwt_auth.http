@@ -1,0 +1,28 @@
+# @no-cookie-jar
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "userId": "tutu",
+  "password": "x"
+}
+
+###
+# @no-cookie-jar
+GET http://localhost:8080/api/security/who
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzgyMTI0MzQxLCJleHAiOjE3ODIxMjc5NDF9.YCPUs-RoQGhlbw5k83z43IPHzcT-HJteKzfqr_ORRak
+
+### tutu
+# @no-cookie-jar
+GET http://localhost:8080/api/security/who
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0dXR1Iiwicm9sZXMiOlsiUk9MRV9VU0VSIl0sImlhdCI6MTc4MjEyNjU0MywiZXhwIjoxNzgyMTMwMTQzfQ.CoMETcruByMo9Zxj2aPiHt4mn2XHLgh9MPH_6kTLDoc
+
+###
+# @no-cookie-jar
+GET http://localhost:8080/api/security/whos
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzgyMTI0MzQxLCJleHAiOjE3ODIxMjc5NDF9.YCPUs-RoQGhlbw5k83z43IPHzcT-HJteKzfqr_ORRak
+
+###
+# @no-cookie-jar
+GET http://localhost:8080/api/security/whos
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0dXR1Iiwicm9sZXMiOlsiUk9MRV9VU0VSIl0sImlhdCI6MTc4MjEyNjU0MywiZXhwIjoxNzgyMTMwMTQzfQ.CoMETcruByMo9Zxj2aPiHt4mn2XHLgh9MPH_6kTLDoc
