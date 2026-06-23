@@ -48,11 +48,6 @@ public class SecurityConfig {
     }
 
     @Bean
-    DefaultAuthenticationEventPublisher defaultAuthenticationEventPublisher(ApplicationEventPublisher delegate) {
-        return new DefaultAuthenticationEventPublisher(delegate);
-    }
-
-    @Bean
     static RoleHierarchy roleHierarchy() {
         return RoleHierarchyImpl.withDefaultRolePrefix()
                                 .role("ADMIN").implies("USER")
@@ -61,12 +56,17 @@ public class SecurityConfig {
         //return new NullRoleHierarchy();
     }
 
+    @Bean
+    DefaultAuthenticationEventPublisher defaultAuthenticationEventPublisher(ApplicationEventPublisher delegate) {
+        return new DefaultAuthenticationEventPublisher(delegate);
+    }
+
+
     private static UserDetails createUser(String username, String... roles) {
         return User.withDefaultPasswordEncoder()
                    .username(username)
                    .password("x")
                    .roles(roles)
-
                    .build();
     }
 

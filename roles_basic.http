@@ -2,6 +2,8 @@
 GET http://localhost:8080/api/security/who
 # admin:x
 Authorization: Basic YWRtaW46eA==
+# admin:abc
+#Authorization: Basic YWRtaW46YWJj
 
 ###
 GET http://localhost:8080/api/roles/adminOnly
