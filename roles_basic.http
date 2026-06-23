@@ -1,3 +1,8 @@
+# @no-cookie-jar
+GET http://localhost:8080/api/security/who
+# admin:x
+Authorization: Basic YWRtaW46eA==
+
 ###
 GET http://localhost:8080/api/roles/adminOnly
 # admin:x

@@ -21,7 +21,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -59,10 +58,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 Claims claims = jwtUtil.parseToken(token).getPayload();
                 // Extraction de l'ID de l'utilisateur
                 String userId = claims.getSubject();
-                // Extraction des rôles
-                List<String> roles = claims.get("roles", List.class);
+                // Chargement des droits pour ce user
+                List<String> rights = rightsService.getRightsForUser(userId);
                 // Conversion des rôles en authorities
-                List<? extends GrantedAuthority> authorities = roles.stream().map(SimpleGrantedAuthority::new).toList();
+                List<? extends GrantedAuthority> authorities = rights.stream().map(SimpleGrantedAuthority::new).toList();
 
                 User vUser = new User(userId, "", authorities);
                 Authentication auth = new UsernamePasswordAuthenticationToken(vUser, "", authorities);

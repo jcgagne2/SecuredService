@@ -31,14 +31,14 @@ public class AuthController {
         }
 
         // Chargement des droits pour ce user
-        List<String> rights = rightsService.getRightsForUser(body.userId());
-
-        // Stockage dans les claims
-        Map<String, Object> claims = new HashMap<>();
-        claims.put("roles", rights);
+        //List<String> rights = rightsService.getRightsForUser(body.userId());
+        //
+        //// Stockage dans les claims
+        //Map<String, Object> claims = new HashMap<>();
+        //claims.put("roles", rights);
 
         // Création du token
-        String token = jwtUtil.generateToken(body.userId(), claims);
+        String token = jwtUtil.generateToken(body.userId(), new HashMap<>());
 
         return ResponseEntity.ok(Map.of("token", token));
     }

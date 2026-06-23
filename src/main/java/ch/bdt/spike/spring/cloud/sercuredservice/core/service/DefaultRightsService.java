@@ -1,5 +1,6 @@
 package ch.bdt.spike.spring.cloud.sercuredservice.core.service;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,7 @@ import java.util.List;
 
 @Service
 @Profile("!redis")
+@Slf4j
 public class DefaultRightsService implements IRightsService {
 
     @Override
@@ -19,6 +21,7 @@ public class DefaultRightsService implements IRightsService {
         List<String> cached = getCachedValue(key);
         // Bingo !!!
         if (cached != null) {
+            log.info("Returning cached rights for user {}", userId);
             return cached;
         }
 
@@ -32,7 +35,6 @@ public class DefaultRightsService implements IRightsService {
 
     @Override
     public void invalidateRights(String userId) {
-
     }
 
     void storeCachedValue(String key, List<String> computed) {
@@ -47,6 +49,7 @@ public class DefaultRightsService implements IRightsService {
     }
 
     private List<String> computeRightsForUser(String userId) {
+        log.info("Computing rights for user {}", userId);
         try {
             Thread.sleep(10 * 1000);
         } catch (InterruptedException e) {
